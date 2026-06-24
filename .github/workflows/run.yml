@@ -1,0 +1,31 @@
+name: 5-Minute Reddit Order Hunter
+
+on:
+  schedule:
+    # 告诉 GitHub 机器人：每隔 5 到 10 分钟在云端自动醒来运行一次
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # 这个非常关键！它允许你在网页上点击按钮“手动触发测试”
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install Dependencies
+      run: |
+        pip install praw requests
+
+    - name: Run Hunter Script
+      env:
+        # 在这里把你在 GitHub Settings 里藏好的飞书和 Reddit 钥匙交给 Python 运行
+        REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+        REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+      run: python hunter.py
