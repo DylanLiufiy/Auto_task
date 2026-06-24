@@ -20,12 +20,11 @@ jobs:
 
     - name: Install Dependencies
       run: |
-        pip install praw requests
+        pip install requests
 
     - name: Run Hunter Script
       env:
-        # 在这里把你在 GitHub Settings 里藏好的飞书和 Reddit 钥匙交给 Python 运行
-        REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
-        REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        # 【核心对齐区域】：这里完美映射了我们在 GitHub Settings 里面创建的两个保险箱钥匙
+        APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
       run: python hunter.py
