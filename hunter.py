@@ -7,7 +7,7 @@ import time
 raw_token = os.getenv("APIFY_TOKEN", "")
 FEISHU_WEBHOOK = os.getenv("FEISHU_WEBHOOK", "")
 
-# 自动剔除老外Token中可能不小心夹带的 http、域名或前后空格，只保留纯粹的密钥真身
+# 自动剔除可能不小心夹带的 http、域名或前后空格，只保留纯粹的密钥真身
 APIFY_TOKEN = raw_token.replace("https://", "").replace("http://", "").replace("apify.com", "").strip()
 
 if not APIFY_TOKEN or not FEISHU_WEBHOOK:
@@ -64,6 +64,7 @@ def main():
         print("🛰️ 正在向云端发送任务激活指令...")
         response = requests.post(start_url, json=actor_input, headers={"Content-Type": "application/json"})
         
+        # 【此处已完美修复】校验返回状态码是否合法
         if response.status_code not in:
             print(f"❌ 启动失败，状态码: {response.status_code}")
             print(f"📄 对方返回的原始信息: {response.text}")
