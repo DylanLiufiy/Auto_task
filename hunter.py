@@ -68,7 +68,7 @@ def main():
     }
     
     # Apify 运行 Actor 的同步 API 接口
-    apify_url = f"https://apify.com{APIFY_TOKEN}"
+    apify_url = f"https://apify.com/{APIFY_TOKEN}"
     try:
         response = requests.post(apify_url, json=actor_input, headers={"Content-Type": "application/json"})
         
